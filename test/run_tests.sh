@@ -84,6 +84,10 @@ run_test test_armv7 \
     0x0006c500 "iOS 7.1.2 armv7"
 
 run_test test_armv7 \
+    "$FIXTURES_DIR/iPhone4,1_8.1_12B411_Restore/058-05148-079.out/OkemoTaos12B411.N94OS/usr/sbin/wifid" \
+    0x00097f10 "iOS 8.1 armv7"
+
+run_test test_armv7 \
     "$FIXTURES_DIR/iPhone4,1_8.4.1_12H321_Restore/058-24033-023.out/Donner12H321.N94OS/usr/sbin/wifid" \
     0x000a0964 "iOS 8.4.1 armv7"
 
