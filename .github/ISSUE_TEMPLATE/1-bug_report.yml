@@ -1,0 +1,106 @@
+name: Bug report
+description: The tweak is installed but WiFi still fails to join.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, read the [Troubleshooting](https://github.com/PlayDay-iOS/LegacyWiFiFix#troubleshooting) section of the README.
+
+        The tweak has no UI or settings. Nothing visible happens after installing it; it only makes WPA2/WPA3 transitional networks joinable.
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: iPhone 4s, iPod touch 5, iPad 2, ...
+    validations:
+      required: true
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      placeholder: "9.3.5"
+    validations:
+      required: true
+
+  - type: input
+    id: jailbreak
+    attributes:
+      label: Jailbreak
+      description: Name and version, and whether it's untethered or re-run after each boot.
+      placeholder: Phoenix 6, p0laris 1.0.1, Pangu8 1.2.1, ...
+    validations:
+      required: true
+
+  - type: input
+    id: tweak-version
+    attributes:
+      label: LegacyWiFiFix version
+      description: Output of `dpkg -l | grep legacywififix`.
+      placeholder: "0.2.3"
+    validations:
+      required: true
+
+  - type: input
+    id: substrate
+    attributes:
+      label: Substrate version
+      description: Output of `dpkg -l | grep mobilesubstrate`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: security
+    attributes:
+      label: Router security mode
+      description: Check the router's WiFi settings. WPA3-only networks can't work on these iOS versions; the tweak needs the network to also offer WPA2.
+      options:
+        - WPA2/WPA3 transitional (mixed)
+        - WPA3 only
+        - WPA2 only
+        - Other
+        - Don't know
+    validations:
+      required: true
+
+  - type: input
+    id: security-other
+    attributes:
+      label: If Other, which security mode?
+      placeholder: WPA2/WPA3 Enterprise, WPA/WPA2 mixed, ...
+
+  - type: dropdown
+    id: killall
+    attributes:
+      label: Does running `killall wifid` as root, then joining again, help?
+      options:
+        - "Yes"
+        - "No"
+        - Didn't try
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Syslog
+      description: Output of the tweak-loaded check from Troubleshooting, or say that nothing shows up.
+      render: shell
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens
+      description: What you expected, what happened instead, and anything else that might matter.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: readme
+    attributes:
+      label: Checks
+      options:
+        - label: I read the README Troubleshooting section.
+          required: true

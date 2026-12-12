@@ -1,0 +1,23 @@
+name: Feature request
+description: Support for another iOS version or device, or another change.
+labels: [enhancement]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      description: Leave empty if not device-specific.
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      description: Leave empty if not iOS-specific.
+
+  - type: textarea
+    id: request
+    attributes:
+      label: Request
+      description: What you want and why.
+    validations:
+      required: true

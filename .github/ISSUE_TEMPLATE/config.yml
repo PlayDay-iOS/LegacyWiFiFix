@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/PlayDay-iOS/LegacyWiFiFix#troubleshooting
+    about: Common fixes, including the Substrate 0.9.7101 problem on iOS 10 and older.

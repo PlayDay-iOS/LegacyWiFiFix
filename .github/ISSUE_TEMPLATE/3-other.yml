@@ -1,0 +1,27 @@
+name: Other
+description: Install, build, packaging or documentation problems, and questions.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        WiFi still not joining with the tweak installed? Use **Bug report** instead.
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      description: Leave empty if not device-specific.
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      description: Leave empty if not iOS-specific.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, including any error output.
+    validations:
+      required: true
