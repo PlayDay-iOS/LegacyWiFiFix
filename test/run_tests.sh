@@ -101,6 +101,19 @@ run_test test_armv7 \
 
 # arm64
 run_test test_arm64 \
+    "$FIXTURES_DIR/iPhone6,1_7.1.2_11D257_Restore/058-4438-009.out/Sochi11D257.N51OS/usr/sbin/wifid" \
+    0x10007e9f8 "iOS 7.1.2 arm64"
+
+# arm64, callee-saved registers pushed before fp/lr
+run_test test_arm64 \
+    "$FIXTURES_DIR/iPad4,7_8.3_12F69_Restore/058-14535-072.out/Stowe12F69.J85mOS/usr/sbin/wifid" \
+    0x1000b49bc "iOS 8.3 arm64"
+
+run_test test_arm64 \
+    "$FIXTURES_DIR/iPhone6,1_9.3.5_13G36_Restore/058-48574-036.out/Genoa13G36.N51OS/usr/sbin/wifid" \
+    0x1000bea0c "iOS 9.3.5 arm64"
+
+run_test test_arm64 \
     "$FIXTURES_DIR/iPhone_4.0_64bit_10.3.3_14G60_Restore/058-74917-062.out/usr/sbin/wifid" \
     0x1000dbdf8 "iOS 10.3.3 arm64"
 
