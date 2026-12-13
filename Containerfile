@@ -35,9 +35,14 @@ RUN useradd -m -s /bin/bash builder \
     && echo "builder ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers \
     && mkdir -p $THEOS && chown builder:builder $THEOS
 
-# 3. Install Theos (CI=1 skips interactive prompts)
+# 3. Install Theos (CI=1 skips interactive prompts), pinned to a known-good
+#    commit.  Later upstream commits break builds deploying below iOS 9
+#    (iphone.mk runs "LEGACYFLAGS := ..." as a recipe line).
+ARG THEOS_COMMIT=8167f59de02fd32cf45b16bfcb1330dfa5c9974c
 USER builder
-RUN CI=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+RUN CI=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" \
+    && git -C $THEOS checkout -q $THEOS_COMMIT \
+    && git -C $THEOS submodule update -q --init --recursive
 
 # 4. Remove auto-downloaded SDKs
 RUN rm -rf $THEOS/sdks/*.sdk
