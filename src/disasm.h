@@ -333,11 +333,15 @@ static uintptr_t findFuncStart(uintptr_t ref, uintptr_t text_start) {
         /* stp x29, x30, [sp, #imm]! (pre-index, function prologue)
            mask 0xFFC07FFF zeros imm7 bits [21:15] */
         if ((insn & 0xFFC07FFF) == 0xA9807BFD) return cur;
-        /* sub sp, sp, #N is a prologue only if followed by stp x29, x30
-           within 8 instructions (large functions save many callee-saved
-           registers before saving fp/lr, e.g. stp x28, x27; stp x26, x25;
-           ...; stp x29, x30 -- observed up to 6 instructions on iOS 10.3.3). */
-        if ((insn & 0xFFC003FF) == 0xD10003FF) {
+        /* Large functions save callee-saved registers before fp/lr, so the
+           first prologue instruction is one of:
+             sub sp, sp, #N                       (iOS 10+)
+             stp Xa, Xb, [sp, #-N]!  (any regs)   (iOS 8-9)
+           followed by stp x29, x30, [sp, #imm] within 8 instructions
+           (observed up to 6 instructions on iOS 10.3.3).  Without that
+           follow-up neither form is treated as a prologue. */
+        if ((insn & 0xFFC003FF) == 0xD10003FF ||
+            (insn & 0xFFC003E0) == 0xA98003E0) {
             for (int off = 4;
                  off <= AARCH64_SUBSP_TO_STP_LOOKAHEAD && cur + off + 4 <= ref;
                  off += 4) {
