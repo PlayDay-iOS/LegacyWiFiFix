@@ -38,9 +38,12 @@ RUN useradd -m -s /bin/bash builder \
 # 3. Install Theos (CI=1 skips interactive prompts), pinned to a known-good
 #    commit.  Later upstream commits break builds deploying below iOS 9
 #    (iphone.mk runs "LEGACYFLAGS := ..." as a recipe line).
+#    The SDK downloader asks api.github.com, which limits anonymous requests
+#    from shared CI runners; the optional github_token secret raises that limit.
 ARG THEOS_COMMIT=8167f59de02fd32cf45b16bfcb1330dfa5c9974c
 USER builder
-RUN CI=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" \
+RUN --mount=type=secret,id=github_token,mode=0444 \
+    export GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)"; CI=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" \
     && git -C $THEOS checkout -q $THEOS_COMMIT \
     && git -C $THEOS submodule update -q --init --recursive
 
@@ -48,7 +51,8 @@ RUN CI=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/mas
 RUN rm -rf $THEOS/sdks/*.sdk
 
 # 5. Install iPhoneOS 12.4 SDK
-RUN $THEOS/bin/install-sdk iPhoneOS12.4
+RUN --mount=type=secret,id=github_token,mode=0444 \
+    export GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)"; $THEOS/bin/install-sdk iPhoneOS12.4
 
 # 6. Strip i386/x86_64 from top-level TBD archs so the linker doesn't
 #    mistake them for simulator libs (theos/sdks#56, still open).

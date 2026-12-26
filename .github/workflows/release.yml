@@ -43,7 +43,9 @@ jobs:
           fi
 
       - name: Build container image
-        run: docker build -t wififix-build -f Containerfile .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker build --secret id=github_token,env=GITHUB_TOKEN -t wififix-build -f Containerfile .
 
       - name: Build .deb package
         run: docker run --rm -v "$PWD:/build:Z" wififix-build
